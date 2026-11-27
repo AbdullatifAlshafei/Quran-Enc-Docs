@@ -1,0 +1,93 @@
+/* QuranEnc API docs - quranenc.com's green (--green: #44D2A8) over Starlight's defaults. */
+:root {
+  --sl-font: "Inter", system-ui, sans-serif;
+  --sl-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Accent: the site's green as it is, which reads on dark. */
+  --sl-color-accent-low: #0f3d31;
+  --sl-color-accent: #44d2a8;
+  --sl-color-accent-high: #b9f1e0;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #eef3f2;
+  --sl-color-gray-2: #c2cbc9;
+  --sl-color-gray-3: #8b9997;
+  --sl-color-gray-4: #576461;
+  --sl-color-gray-5: #384542;
+  --sl-color-gray-6: #26322f;
+  --sl-color-black: #171f1e;
+}
+:root[data-theme="light"] {
+  /* Darker on white, for contrast. */
+  --sl-color-accent-low: #dcf7ee;
+  --sl-color-accent: #13805f;
+  --sl-color-accent-high: #0b5a43;
+  --sl-color-white: #171f1e;
+  --sl-color-gray-1: #26322f;
+  --sl-color-gray-2: #384542;
+  --sl-color-gray-3: #576461;
+  --sl-color-gray-4: #8b9997;
+  --sl-color-gray-5: #c2cbc9;
+  --sl-color-gray-6: #eef3f2;
+  --sl-color-gray-7: #f6f9f8;
+  --sl-color-black: #ffffff;
+}
+
+/* Arabic pages: an Arabic UI font, slightly larger. */
+:root[lang="ar"],
+[lang="ar"] {
+  --sl-font: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+}
+[lang="ar"] .sl-markdown-content {
+  font-size: 1.04rem;
+  line-height: 1.9;
+}
+
+/* Arabic inside English pages (field values, examples). */
+.sl-markdown-content code,
+.sl-markdown-content pre {
+  font-family: var(--sl-font-mono), "IBM Plex Sans Arabic", sans-serif;
+}
+
+/* Endpoint headings: method badge + path. */
+.sl-markdown-content .endpoint {
+  font-family: var(--sl-font-mono);
+  font-size: 0.95rem;
+  background: var(--sl-color-gray-6);
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  display: inline-block;
+  margin: 0.25rem 0 1rem;
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+}
+.sl-markdown-content .endpoint .method {
+  color: #fff;
+  background: #13805f;
+  border-radius: 4px;
+  padding: 0.05rem 0.5rem;
+  margin-inline-end: 0.6rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+/* The write endpoint stands out. */
+.sl-markdown-content .endpoint .method.post {
+  background: #b45309;
+}
+
+/* Parameter tables: the name column never wraps. */
+.sl-markdown-content table td:first-child code {
+  white-space: nowrap;
+}
+
+/* JSON examples stay left-to-right on Arabic pages (the wire format is). */
+[lang="ar"] .sl-markdown-content pre {
+  direction: ltr;
+  text-align: left;
+}
+
+/* The Scalar reference page gets the full width. */
+.scalar-page .sl-markdown-content {
+  max-width: none;
+}

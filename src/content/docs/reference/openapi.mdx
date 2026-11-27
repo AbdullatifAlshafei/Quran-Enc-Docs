@@ -1,0 +1,16 @@
+---
+title: OpenAPI
+description: The read endpoints as an OpenAPI 3.1 document, rendered with a built-in client to try requests from the browser.
+tableOfContents: false
+---
+
+The read endpoints as an OpenAPI 3.1 document, rendered below with a client to try every request from this page. The same file is available for code generators and API clients:
+
+- `https://quranenc.com/openapi.json`: QuranEnc's own document, every endpoint.
+- [/openapi.json](/openapi.json): the copy this page renders, taken from it at each build of these docs, without `POST /translations/note`. A note reaches human reviewers, so it has no **Send** button here; see [Notes](/reference/notes/).
+
+Open an endpoint, fill its parameters and **Send**; the request goes straight to `https://quranenc.com/api/v1`.
+
+import ScalarReference from '../../../components/ScalarReference.astro';
+
+<ScalarReference />

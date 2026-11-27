@@ -1,0 +1,87 @@
+---
+title: واجهة موسوعة القرآن الكريم البرمجية
+description: واجهة JSON عامة لموسوعة القرآن الكريم QuranEnc.com، وفيها ترجمات معاني القرآن الكريم المراجَعة بعشرات اللغات.
+template: splash
+hero:
+  tagline: ترجمات مراجَعة لمعاني القرآن الكريم بـ57 لغة، وكل آية معها نصها العربي بالرسم العثماني وحواشي المترجم، مع أسماء السور والملفات الصوتية للآيات. يمكنك الوصول إلى كل ذلك من خلال واجهة JSON واحدة، دون مفتاح وصول أو تسجيل.
+  actions:
+    - text: ابدأ من هنا
+      link: /ar/getting-started/
+      icon: left-arrow
+    - text: مرجع الواجهة
+      link: /ar/reference/translations/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard, Tabs, TabItem } from '@astrojs/starlight/components';
+
+```
+https://quranenc.com/api/v1
+```
+
+<CardGrid>
+  <LinkCard title="الترجمات" href="/ar/reference/translations/" description="اعرض الترجمات (77 ترجمة)، وابحث عنها حسب اللغة، وتحقق من إصدار الترجمة قبل تنزيلها." />
+  <LinkCard title="الآيات" href="/ar/reference/ayat/" description="استرجع سورة كاملة أو آية واحدة بترجمة محددة، مع النص العربي والحواشي." />
+  <LinkCard title="أسماء السور" href="/ar/reference/sura-names/" description="اعرض أسماء السور (114 سورة) بـ82 لغة." />
+  <LinkCard title="الملفات الصوتية" href="/ar/reference/audio/" description="شغّل ملف MP3 لترجمة كل آية، في الترجمات التي لها تسجيل صوتي." />
+</CardGrid>
+
+## معلومات الواجهة
+
+| البند | القيمة |
+|---|---|
+| عنوان الواجهة | `https://quranenc.com/api/v1` |
+| تنسيق الاستجابة | JSON بترميز UTF-8. النص العربي بالرسم العثماني (خط حفص). الأرقام في استجابات الآيات نصوص (strings). |
+| المصادقة | غير مطلوبة. جميع مسارات `GET` عامة. والمسار الوحيد للكتابة، [الملاحظات](/ar/reference/notes/)، لا يحتاج مفتاحًا أيضًا. |
+| CORS | مفعّل لكل المصادر، لذلك يمكنك استدعاء الواجهة من المتصفح مباشرة. |
+| الاستخدام الكثيف | يمكنك تنزيل كل ترجمة كاملة بصيغة SQLite وCSV وغيرهما. انظر [الترجمات](/ar/reference/translations/#تنزيل-الترجمة). |
+| ملفات التوثيق والأدوات | التوثيق بصيغة Markdown لأدوات الذكاء الاصطناعي في [/llms.txt](/llms.txt) و[/llms-full.txt](/llms-full.txt)، ووصف الواجهة بمعيار OpenAPI في [/openapi.json](/openapi.json). وتنشر QuranEnc ملفيها أيضًا على `https://quranenc.com/llms.txt` و`https://quranenc.com/openapi.json`. |
+| الاستخدام | اذكر اسم الترجمة، ولا تغيّر نصها. انظر [إرشادات الاستخدام](/ar/usage/). |
+
+## جرّب أول طلب
+
+<Tabs syncKey="lang">
+  <TabItem label="curl">
+    ```bash
+    curl "https://quranenc.com/api/v1/translation/aya/english_saheeh/1/1"
+    ```
+  </TabItem>
+  <TabItem label="JavaScript">
+    ```js
+    const res = await fetch("https://quranenc.com/api/v1/translation/aya/english_saheeh/1/1");
+    const { result } = await res.json();
+    console.log(result.translation); // In the name of Allāh,[2] the Entirely Merciful, ...
+    ```
+  </TabItem>
+  <TabItem label="Python">
+    ```python
+    import requests
+
+    r = requests.get("https://quranenc.com/api/v1/translation/aya/english_saheeh/1/1")
+    aya = r.json()["result"]
+    print(aya["translation"])
+    ```
+  </TabItem>
+</Tabs>
+
+```json
+{
+  "result": {
+    "id": "1",
+    "sura": "1",
+    "aya": "1",
+    "arabic_text": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+    "translation": "In the name of Allāh,[2] the Entirely Merciful, the Especially Merciful.[3]",
+    "footnotes": "[2] Allāh is a proper name belonging only to the one Almighty God, ...\n[3] Ar-Raḥmān and ar-Raḥeem are two names of Allāh ..."
+  }
+}
+```
+
+<CardGrid>
+  <Card title="التالي: ابدأ من هنا" icon="rocket">
+    معرّفات الترجمات والأرقام والأخطاء وخط النص العربي، في خمس دقائق. [اقرأ الدليل](/ar/getting-started/).
+  </Card>
+  <Card title="جرّب الطلبات من المتصفح" icon="laptop">
+    جرّب كل مسارات القراءة مباشرة من [صفحة OpenAPI](/ar/reference/openapi/).
+  </Card>
+</CardGrid>

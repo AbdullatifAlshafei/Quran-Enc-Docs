@@ -1,0 +1,16 @@
+---
+// Dark is the default theme. Starlight follows the system scheme when
+// nothing is stored, so on a first visit we store "dark" before its own
+// provider reads the key. Choosing Auto stores an empty string, not nothing,
+// so a visitor's choice is never overwritten.
+import Default from '@astrojs/starlight/components/ThemeProvider.astro';
+---
+
+<script is:inline>
+  try {
+    if (localStorage.getItem('starlight-theme') === null) {
+      localStorage.setItem('starlight-theme', 'dark');
+    }
+  } catch {}
+</script>
+<Default />

@@ -1,0 +1,87 @@
+---
+title: QuranEnc API
+description: A public JSON API over QuranEnc.com, the encyclopedia of reviewed translations of the meanings of the Noble Quran.
+template: splash
+hero:
+  tagline: Reviewed translations of the meanings of the Noble Quran in 57 languages, each aya with the Arabic Uthmanic text and the translators' footnotes, plus sura names and per-aya audio. One public JSON API, no key, no sign-up.
+  actions:
+    - text: Get started
+      link: /getting-started/
+      icon: right-arrow
+    - text: API reference
+      link: /reference/translations/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard, Tabs, TabItem } from '@astrojs/starlight/components';
+
+```
+https://quranenc.com/api/v1
+```
+
+<CardGrid>
+  <LinkCard title="Translations" href="/reference/translations/" description="List the 77 translations, find one by language, and check its version before you download it." />
+  <LinkCard title="Ayat" href="/reference/ayat/" description="A whole sura or a single aya in a translation, with the Arabic text and the footnotes." />
+  <LinkCard title="Sura names" href="/reference/sura-names/" description="The names of the 114 suras in 82 languages." />
+  <LinkCard title="Audio" href="/reference/audio/" description="An MP3 of the translation of each aya, for the translations that have one." />
+</CardGrid>
+
+## In short
+
+| Item | Value |
+|---|---|
+| Base URL | `https://quranenc.com/api/v1` |
+| Format | JSON, UTF-8. The Arabic text is Uthmanic Hafs script. Numbers in aya answers are strings. |
+| Authentication | None. Every `GET` endpoint is public. The one write endpoint, [notes](/reference/notes/), needs no key either. |
+| CORS | Open to every origin: the API can be called from a browser. |
+| Bulk use | Every translation can be downloaded whole as SQLite, CSV and more: see [Translations](/reference/translations/#download-a-translation). |
+| For assistants | [/llms.txt](/llms.txt) and [/llms-full.txt](/llms-full.txt) hold these docs as Markdown; [/openapi.json](/openapi.json) is the machine-readable contract. QuranEnc also publishes its own at `https://quranenc.com/llms.txt` and `https://quranenc.com/openapi.json`. |
+| Usage | Name the translation and keep its text unaltered. See [Usage guidance](/usage/). |
+
+## Your first request
+
+<Tabs syncKey="lang">
+  <TabItem label="curl">
+    ```bash
+    curl "https://quranenc.com/api/v1/translation/aya/english_saheeh/1/1"
+    ```
+  </TabItem>
+  <TabItem label="JavaScript">
+    ```js
+    const res = await fetch("https://quranenc.com/api/v1/translation/aya/english_saheeh/1/1");
+    const { result } = await res.json();
+    console.log(result.translation); // In the name of Allāh,[2] the Entirely Merciful, ...
+    ```
+  </TabItem>
+  <TabItem label="Python">
+    ```python
+    import requests
+
+    r = requests.get("https://quranenc.com/api/v1/translation/aya/english_saheeh/1/1")
+    aya = r.json()["result"]
+    print(aya["translation"])
+    ```
+  </TabItem>
+</Tabs>
+
+```json
+{
+  "result": {
+    "id": "1",
+    "sura": "1",
+    "aya": "1",
+    "arabic_text": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+    "translation": "In the name of Allāh,[2] the Entirely Merciful, the Especially Merciful.[3]",
+    "footnotes": "[2] Allāh is a proper name belonging only to the one Almighty God, ...\n[3] Ar-Raḥmān and ar-Raḥeem are two names of Allāh ..."
+  }
+}
+```
+
+<CardGrid>
+  <Card title="Next: getting started" icon="rocket">
+    Translation keys, numbers, errors and the Arabic font, in five minutes. [Read it](/getting-started/).
+  </Card>
+  <Card title="Try it in the browser" icon="laptop">
+    Every read endpoint with a built-in client on the [OpenAPI page](/reference/openapi/).
+  </Card>
+</CardGrid>

@@ -1,0 +1,108 @@
+---
+// The Scalar API reference, mounted on the public OpenAPI file. An Astro
+// component rather than inline markup in the MDX page, because MDX reads
+// `{` inside a <script> as a JSX expression.
+//
+// The mount point is NOT called `api-reference`: the CDN bundle
+// auto-initialises any element with that id, which put a second, empty
+// reference (a loading skeleton that never filled) above the real one.
+//
+// The spec URL carries the site's base path (/Quran-Enc-Docs/ on GitHub Pages).
+const specUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/openapi.json';
+---
+
+<div id="scalar-reference" class="scalar-page" dir="ltr"></div>
+
+<script is:inline src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+<script is:inline define:vars={{ specUrl }}>
+  Scalar.createApiReference('#scalar-reference', {
+    url: specUrl,
+    layout: 'classic',
+    hideModels: true,
+    hideDarkModeToggle: true,
+    hideClientButton: false,
+    // Every group open: eleven endpoints are few enough to scan in one go.
+    defaultOpenAllTags: true,
+    // The "developer tools" bar (configure, share, deploy) is Scalar's own
+    // product surface, not this reference.
+    showToolbar: 'never',
+    darkMode: document.documentElement.dataset.theme === 'dark',
+    theme: 'default',
+  });
+</script>
+
+<style is:global>
+  /* This page only (the style ships with the component): the reference
+     needs more room than a prose column, and no right-hand table of
+     contents is in the way. */
+  :root {
+    --sl-content-width: 72rem;
+  }
+  #scalar-reference {
+    margin-top: 1.5rem;
+  }
+  /* The test-request client is a fixed overlay with no z-index of its own;
+     Starlight's header (10) and sidebar (5) sat on top of it and cut off its
+     left and top. */
+  .scalar-container.scalar-client--open {
+    z-index: 1000;
+  }
+  /* ...and Starlight isolates the content pane (`isolation: isolate`), so
+     that z-index could not reach above the pane. While the client is open,
+     the pane stops isolating and the overlay covers the whole viewport. */
+  .main-pane:has(.scalar-client--open) {
+    isolation: auto;
+  }
+  #scalar-reference .references-classic {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  /* Narrow screens: Scalar's endpoint rows cut the summary to "List card
+     categori..." and broke paths inside a parameter ("/enc/{enc Id}"). Let
+     the summary wrap on its own line and the path break only between
+     segments. */
+  @media (max-width: 720px) {
+    /* The row is a flex line: [GET path summary] [Test Request, copy] [chevron].
+       Opened, the actions grew and squeezed the label to a few characters a
+       line. The label takes the line with the chevron; the actions wrap
+       underneath. */
+    #scalar-reference .section-accordion-header {
+      flex-wrap: wrap;
+    }
+    #scalar-reference .section-accordion-button-content {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    #scalar-reference .operation-details,
+    #scalar-reference .endpoint-anchor {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    #scalar-reference .section-accordion-header > svg {
+      order: 1;
+    }
+    #scalar-reference .section-accordion-button-actions {
+      order: 2;
+      flex: 1 1 100%;
+      justify-content: flex-start;
+      margin-top: 0.4rem;
+    }
+    #scalar-reference .endpoint-label {
+      display: block;
+    }
+    #scalar-reference .endpoint-label-name {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      margin-top: 0.2rem;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      color: var(--scalar-color-2);
+    }
+    #scalar-reference .operation-path {
+      word-break: normal;
+      overflow-wrap: normal;
+    }
+  }
+</style>

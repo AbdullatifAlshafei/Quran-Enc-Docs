@@ -1,0 +1,16 @@
+---
+title: OpenAPI
+description: توثيق مسارات القراءة وفق معيار OpenAPI 3.1، مع إمكانية تجربة الطلبات مباشرة من الصفحة.
+tableOfContents: false
+---
+
+توثيق مسارات القراءة وفق معيار OpenAPI 3.1، مع إمكانية تجربة الطلبات مباشرة من هذه الصفحة. يمكنك أيضًا استخدام الملف مع أدوات تجربة الطلبات ومولّدات الكود:
+
+- `https://quranenc.com/openapi.json`: الوثيقة الرسمية من QuranEnc، وفيها كل المسارات.
+- [/openapi.json](/openapi.json): النسخة التي تعرضها هذه الصفحة. تُؤخذ من الوثيقة الرسمية عند كل بناء للتوثيق، دون `POST /translations/note`. تصل الملاحظة إلى مراجعين من البشر، لذلك لا يوجد لها زر إرسال هنا. انظر [الملاحظات](/ar/reference/notes/).
+
+اختر المسار، وأدخل المعاملات المطلوبة، ثم اضغط **Send**. يُرسل الطلب مباشرة إلى `https://quranenc.com/api/v1`.
+
+import ScalarReference from '../../../../components/ScalarReference.astro';
+
+<ScalarReference />
