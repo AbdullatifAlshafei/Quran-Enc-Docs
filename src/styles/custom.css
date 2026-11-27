@@ -1,33 +1,33 @@
-/* QuranEnc API docs - quranenc.com's green (--green: #44D2A8) over Starlight's defaults. */
+/* QuranEnc API docs - the blue of quranenc.com's logo (#118AC9) over Starlight's defaults. */
 :root {
   --sl-font: "Inter", system-ui, sans-serif;
   --sl-font-mono: "JetBrains Mono", ui-monospace, monospace;
-  /* Accent: the site's green as it is, which reads on dark. */
-  --sl-color-accent-low: #0f3d31;
-  --sl-color-accent: #44d2a8;
-  --sl-color-accent-high: #b9f1e0;
+  /* Accent: the logo's blue, lifted to read on dark. */
+  --sl-color-accent-low: #0b3550;
+  --sl-color-accent: #4fb3e8;
+  --sl-color-accent-high: #c3e6f8;
   --sl-color-white: #ffffff;
-  --sl-color-gray-1: #eef3f2;
-  --sl-color-gray-2: #c2cbc9;
-  --sl-color-gray-3: #8b9997;
-  --sl-color-gray-4: #576461;
-  --sl-color-gray-5: #384542;
-  --sl-color-gray-6: #26322f;
-  --sl-color-black: #171f1e;
+  --sl-color-gray-1: #eef2f5;
+  --sl-color-gray-2: #c3cad1;
+  --sl-color-gray-3: #8b96a1;
+  --sl-color-gray-4: #56616c;
+  --sl-color-gray-5: #37414b;
+  --sl-color-gray-6: #252d35;
+  --sl-color-black: #161b21;
 }
 :root[data-theme="light"] {
   /* Darker on white, for contrast. */
-  --sl-color-accent-low: #dcf7ee;
-  --sl-color-accent: #13805f;
-  --sl-color-accent-high: #0b5a43;
-  --sl-color-white: #171f1e;
-  --sl-color-gray-1: #26322f;
-  --sl-color-gray-2: #384542;
-  --sl-color-gray-3: #576461;
-  --sl-color-gray-4: #8b9997;
-  --sl-color-gray-5: #c2cbc9;
-  --sl-color-gray-6: #eef3f2;
-  --sl-color-gray-7: #f6f9f8;
+  --sl-color-accent-low: #e0f1fa;
+  --sl-color-accent: #0b6fa3;
+  --sl-color-accent-high: #08537a;
+  --sl-color-white: #161b21;
+  --sl-color-gray-1: #252d35;
+  --sl-color-gray-2: #37414b;
+  --sl-color-gray-3: #56616c;
+  --sl-color-gray-4: #8b96a1;
+  --sl-color-gray-5: #c3cad1;
+  --sl-color-gray-6: #eef2f5;
+  --sl-color-gray-7: #f6f8fa;
   --sl-color-black: #ffffff;
 }
 
@@ -63,7 +63,7 @@
 }
 .sl-markdown-content .endpoint .method {
   color: #fff;
-  background: #13805f;
+  background: #0b6fa3;
   border-radius: 4px;
   padding: 0.05rem 0.5rem;
   margin-inline-end: 0.6rem;

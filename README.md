@@ -10,7 +10,9 @@ quranenc-api-docs/
   src/content/docs/         the pages (English, the default locale, at the root)
   src/content/docs/ar/      the same pages in Arabic, same file names
   src/components/ScalarReference.astro   the OpenAPI page's embedded client (Scalar)
-  src/styles/custom.css     quranenc.com's green and the endpoint badge
+  src/styles/custom.css     the blue of quranenc.com's logo and the endpoint badge
+  src/assets/logo-*.svg     quranenc.com's logo and its white version for the dark theme
+  public/favicon.ico        quranenc.com's favicon
   src/plugins/rehype-base-links.mjs  adds the base path to links in the pages
   src/routeData.ts          adds it to the hero buttons
   scripts/public-openapi.mjs  fetches QuranEnc's openapi.json, drops the note endpoint -> public/openapi.json (not committed)

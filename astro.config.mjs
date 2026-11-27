@@ -32,6 +32,17 @@ export default defineConfig({
       title: { en: 'QuranEnc API', ar: 'واجهة موسوعة القرآن الكريم البرمجية' },
       description:
         'Developer documentation for the QuranEnc API: reviewed translations of the meanings of the Noble Quran in dozens of languages, with the Arabic Uthmanic text, footnotes, sura names and per-aya audio, over a public JSON API.',
+      // quranenc.com's logo (assets_2/img/nav/logo.svg) and its own white
+      // version for dark backgrounds (assets_2/img/logo-white.svg). The logo
+      // carries the name in both languages, so it replaces the title.
+      logo: {
+        light: './src/assets/logo-light.svg',
+        dark: './src/assets/logo-dark.svg',
+        alt: 'QuranEnc.com - موسوعة القرآن الكريم',
+        replacesTitle: true,
+      },
+      // quranenc.com's own favicon.
+      favicon: '/favicon.ico',
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },
