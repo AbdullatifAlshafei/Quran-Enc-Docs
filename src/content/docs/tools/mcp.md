@@ -1,6 +1,6 @@
 ---
 title: "MCP"
-description: "QuranEnc has no MCP server of its own. The Association's unified server gives AI assistants the Quran, hadiths and the IslamHouse library together, and a local npm package covers every service of the SDK."
+description: "QuranEnc has no MCP server of its own: the Association's unified server gives AI assistants the Quran, hadiths and IslamHouse, and an npm package runs locally."
 ---
 
 MCP (Model Context Protocol) is the open standard AI assistants such as Claude, ChatGPT, Cursor and VS Code use to call outside data sources. QuranEnc has no MCP server of its own; two servers give assistants its translations:

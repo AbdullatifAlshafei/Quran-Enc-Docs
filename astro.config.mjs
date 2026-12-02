@@ -52,9 +52,18 @@ export default defineConfig({
       components: {
         ThemeProvider: './src/components/ThemeProvider.astro',
       },
-      // Adds the base path to the hero buttons' links.
+      // Base path on the hero buttons, home-page titles, social cards and
+      // JSON-LD (see src/routeData.ts and src/seo.ts).
       routeMiddleware: './src/routeData.ts',
+      // "Last updated" on every page, from git: a freshness signal for search
+      // engines and assistants (the deploy workflow checks out full history).
+      lastUpdated: true,
       head: [
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#0b6fa3' } },
+        // For AI assistants and agents: the docs as Markdown, and the API's
+        // machine-readable description (RFC 8631 service-desc).
+        { tag: 'link', attrs: { rel: 'alternate', type: 'text/plain', title: 'llms.txt', href: docsUrl + '/llms.txt' } },
+        { tag: 'link', attrs: { rel: 'service-desc', type: 'application/openapi+json', href: docsUrl + '/openapi.json' } },
         {
           tag: 'link',
           attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
@@ -102,7 +111,7 @@ export default defineConfig({
             'Public JSON API over QuranEnc.com: reviewed translations of the meanings of the Noble Quran in dozens of languages, each aya with the Arabic Uthmanic text and the translation footnotes, localized sura names and per-aya audio. Base URL https://quranenc.com/api/v1, no authentication, CORS open. Machine-readable contract: https://quranenc.com/openapi.json (a copy without the write endpoint at ' + docsUrl + '/openapi.json). For AI assistants, the MCP server https://mcp.islamiccontent.org/mcp covers the Quran, hadiths and the IslamHouse library together. SDK: islamic-content-sdk on npm and PyPI. All the Association\'s encyclopedias are listed on its unified developer platform, https://dev.islamiccontent.org.',
           details:
             'The site is bilingual; the English pages are the reference. These are translations of the meanings of the Quran: name the translation when quoting it and keep the text unaltered. Numbers in aya responses are strings.',
-          promote: ['index*', 'getting-started*', 'reference/**'],
+          promote: ['index*', 'getting-started*', 'reference/**', 'faq*', 'tools/**', 'usage*'],
           exclude: ['ar/**'],
         }),
       ],

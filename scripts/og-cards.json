@@ -1,0 +1,20 @@
+{
+  "logo": "src/assets/logo-dark.svg",
+  "logoHeight": 110,
+  "bg": "#161b21",
+  "accent": "#4fb3e8",
+  "text": "#c3e6f8",
+  "url": "abdullatifalshafei.github.io/Quran-Enc-Docs",
+  "en": {
+    "title": "QuranEnc API",
+    "titleSize": 84,
+    "line1": "Reviewed translations of the meanings of the Quran",
+    "line2": "in 57 languages. Free JSON API, SDK and MCP server."
+  },
+  "ar": {
+    "title": "واجهة موسوعة القرآن الكريم البرمجية",
+    "titleSize": 64,
+    "line1": "ترجمات مراجَعة لمعاني القرآن الكريم بـ57 لغة",
+    "line2": "واجهة JSON مجانية، وحزمة SDK، وخادم MCP"
+  }
+}

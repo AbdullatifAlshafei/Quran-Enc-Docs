@@ -1,6 +1,6 @@
 ---
 title: "FAQ"
-description: "The questions developers and publishers ask QuranEnc most often: using the translations, paid apps and ads, credit and versions, downloads, audio and fonts, and reporting mistakes."
+description: "Answers to what developers ask QuranEnc most: using the translations, paid apps and ads, credit, versions, downloads, audio, the Hafs font and mistakes."
 ---
 
 The questions developers and publishers ask QuranEnc most often, from the messages the team has received since 2019, most common first. The answers follow QuranEnc's published terms and the team's replies.

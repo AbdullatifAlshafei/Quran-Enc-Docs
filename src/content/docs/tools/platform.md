@@ -1,6 +1,6 @@
 ---
 title: "Unified platform"
-description: "QuranEnc is one of the encyclopedias of the Association for Multi-lingual Islamic Content. The Association's unified developer platform lists the APIs of all of them in one place."
+description: "The Association for Multi-lingual Islamic Content's unified developer platform lists the APIs of QuranEnc, HadeethEnc and IslamHouse in one place."
 ---
 
 QuranEnc is one of the encyclopedias published by the [Association for Multi-lingual Islamic Content](https://islamiccontent.sa). **[dev.islamiccontent.org](https://dev.islamiccontent.org)** is the Association's developer services platform: one place to find the APIs of all its encyclopedias and platforms, with their endpoints, sample responses, the [SDK](/tools/sdk/) and the [MCP server](/tools/mcp/).

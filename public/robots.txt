@@ -1,0 +1,25 @@
+# QuranEnc API docs. Everything is public: search engines and AI crawlers
+# are welcome. (Crawlers read robots.txt only at a domain's root, so this file
+# takes effect once the docs are served from their own domain.)
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://abdullatifalshafei.github.io/Quran-Enc-Docs/sitemap-index.xml
