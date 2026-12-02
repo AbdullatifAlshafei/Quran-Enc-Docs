@@ -23,7 +23,3 @@ QuranEnc.com carries this reminder in the footer of its pages, and it applies wh
 - **Keep your copy current.** Check [`/translations/updates`](/reference/translations/#one-translations-version) or [`/translations/versions/{from}`](/reference/translations/#versions-since-a-date) and download again when the version changes.
 - **Identify your client.** Send a `User-Agent` that names your app.
 - **Send notes only from readers.** [`POST /translations/note`](/reference/notes/) reaches human reviewers.
-
-## No warranty
-
-The API is provided as is, with no uptime guarantee. Endpoints may change; changes to it are recorded in the [changelog](/changelog/).

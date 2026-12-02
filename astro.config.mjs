@@ -81,6 +81,15 @@ export default defineConfig({
             { ...t('OpenAPI', 'OpenAPI'), slug: 'reference/openapi' },
           ],
         },
+        {
+          ...t('Developer tools', 'أدوات المطورين'),
+          items: [
+            { ...t('Unified platform', 'المنصة الموحدة'), slug: 'tools/platform' },
+            { ...t('SDK', 'حزمة SDK'), slug: 'tools/sdk' },
+            { ...t('MCP', 'MCP'), slug: 'tools/mcp' },
+          ],
+        },
+        { ...t('FAQ', 'الأسئلة الشائعة'), slug: 'faq' },
         { ...t('Usage guidance', 'إرشادات الاستخدام'), slug: 'usage' },
         { ...t('Changelog', 'سجل التغييرات'), slug: 'changelog' },
       ],
@@ -90,7 +99,7 @@ export default defineConfig({
         starlightLlmsTxt({
           projectName: 'QuranEnc API',
           description:
-            'Public JSON API over QuranEnc.com: reviewed translations of the meanings of the Noble Quran in dozens of languages, each aya with the Arabic Uthmanic text and the translation footnotes, localized sura names and per-aya audio. Base URL https://quranenc.com/api/v1, no authentication, CORS open. Machine-readable contract: https://quranenc.com/openapi.json (a copy without the write endpoint at ' + docsUrl + '/openapi.json)',
+            'Public JSON API over QuranEnc.com: reviewed translations of the meanings of the Noble Quran in dozens of languages, each aya with the Arabic Uthmanic text and the translation footnotes, localized sura names and per-aya audio. Base URL https://quranenc.com/api/v1, no authentication, CORS open. Machine-readable contract: https://quranenc.com/openapi.json (a copy without the write endpoint at ' + docsUrl + '/openapi.json). For AI assistants, the MCP server https://mcp.islamiccontent.org/mcp covers the Quran, hadiths and the IslamHouse library together. SDK: islamic-content-sdk on npm and PyPI. All the Association\'s encyclopedias are listed on its unified developer platform, https://dev.islamiccontent.org.',
           details:
             'The site is bilingual; the English pages are the reference. These are translations of the meanings of the Quran: name the translation when quoting it and keep the text unaltered. Numbers in aya responses are strings.',
           promote: ['index*', 'getting-started*', 'reference/**'],
